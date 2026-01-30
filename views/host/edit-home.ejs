@@ -1,0 +1,99 @@
+<%- include('../partials/head') %>
+<body>
+
+  <%- include('../partials/nav') %>
+
+  <main class="main-container">
+    <div class="form-wrapper">
+      <h1 class="form-title"><%= editing ? "Edit Home" : "Register Home" %></h1>
+
+  <form action="<%= editing ? '/edit-home' : '/add-home' %>" method="POST" class="home-form">
+        
+        <h2 class="form-subtitle">Add a Home</h2>
+
+        <input type="hidden" name="id" value="<%= editing ? home._id : '' %>" />
+        
+        <input type="text" value="<%= editing ? home.houseName : ''%>" name="houseName" placeholder="Enter the name of your house" required />
+        
+        <input type="number" value="<%= editing ? home.pricePerNight : ''%>" name="pricePerNight" placeholder="Price per Night ($)" required />
+        
+        <input type="text" value="<%= editing ? home.location : ''%>" name="location" placeholder="Location" required />
+       
+        <input type="number" value="<%= editing ? home.rating : ''%>" name="rating" placeholder="Rating (1-5)" min="1" max="5" step="0.1" required />
+        
+        <input type="url" value="<%= editing ? home.photoUrl : ''%>" name="photoUrl" placeholder="Photo URL" required />
+
+        <input type="submit" value="<%= editing ? "Update Home" : "Add Home" %>" />
+       
+      </form>
+    </div>
+  </main>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+    }
+
+    .main-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 90vh;
+    }
+
+    .form-wrapper {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 400px;
+      text-align: center;
+    }
+
+    .form-title {
+      margin-bottom: 10px;
+      font-size: 28px;
+      color: #34495e;
+    }
+
+    .form-subtitle {
+      margin-bottom: 20px;
+      font-size: 20px;
+      color: #2c3e50;
+    }
+
+    .home-form input[type="text"],
+    .home-form input[type="number"],
+    .home-form input[type="url"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .home-form input[type="submit"] {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+      width: 100%;
+    }
+
+    .home-form input[type="submit"]:hover {
+      background: #2980b9;
+    }
+  </style>
+</body>
+</html>
+
+
+
+

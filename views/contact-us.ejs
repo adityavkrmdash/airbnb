@@ -1,0 +1,35 @@
+<%- include('partials/head') %>
+<body style="margin:0; font-family: Arial, sans-serif; background:#f4f6f8;">
+
+  <%- include('partials/nav') %>
+
+  <main style="display: flex; justify-content: center; align-items: center; 
+               height: 80vh;">
+
+    <form action="/contact-us" method="POST" 
+          style="background: #fff; padding: 30px; border-radius: 12px; 
+                 box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 350px; text-align: center;">
+      
+      <h2 style="margin-bottom: 20px; color: #2c3e50;">Contact Us</h2>
+      
+      <input type="text" name="name" placeholder="Enter your name" 
+             style="width: 100%; padding: 10px; margin-bottom: 15px; 
+                    border: 1px solid #ccc; border-radius: 6px; font-size: 1rem;" />
+      
+      <input type="email" name="email" placeholder="Enter your email" 
+             style="width: 100%; padding: 10px; margin-bottom: 15px; 
+                    border: 1px solid #ccc; border-radius: 6px; font-size: 1rem;" />
+      
+      <input type="submit" value="Submit" 
+             style="background: #3498db; color: white; border: none; padding: 12px 20px; 
+                    border-radius: 6px; font-weight: bold; font-size: 1rem; cursor: pointer; 
+                    transition: background 0.3s;" 
+             onmouseover="this.style.background='#2980b9'" 
+             onmouseout="this.style.background='#3498db'" />
+    </form>
+
+  </main>
+
+</body>
+</html>
+

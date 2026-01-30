@@ -1,0 +1,42 @@
+<%- include('../partials/head') %>
+<body style="margin:0; font-family: Arial, sans-serif; background:#f4f6f8;">
+
+  <%- include('../partials/nav') %>
+
+  <main style="max-width: 800px; margin: 50px auto; background:#fff; 
+               border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); 
+               padding:20px;">
+
+    <h1 style="color:#2c3e50; margin-bottom:20px;"><%= home.houseName %></h1>
+
+    <img src="<%= home.photoUrl %>" alt="<%= home.houseName %>" 
+         style="width:100%; height:400px; object-fit:cover; border-radius:12px; margin-bottom:20px;" />
+
+    <p style="font-size:1.1rem; color:#555;"><strong>Location:</strong> <%= home.location %></p>
+    <p style="font-size:1.1rem; color:#555;"><strong>Price per Night:</strong> $<%= home.pricePerNight %></p>
+    <p style="font-size:1.1rem; color:#555;"><strong>Rating:</strong> <%= home.rating %> ⭐</p>
+
+    <!-- Action Buttons -->
+    <div style="display:flex; gap:15px; margin-top:20px;">
+      <a href="/book/<%= home.houseName %>" 
+         style="display:inline-block; padding:10px 18px; 
+                background-color:#4caf50; color:white; text-decoration:none; 
+                border-radius:6px;">
+        Book Now
+      </a>
+
+      <a href="/" 
+         style="display:inline-block; padding:10px 18px; 
+                background-color:#3498db; color:white; text-decoration:none; 
+                border-radius:6px;">
+        Back to Homes
+      </a>
+
+      <%- include('../partials/favourite') %>
+    </div>
+
+  </main>
+</body>
+</html>
+
+

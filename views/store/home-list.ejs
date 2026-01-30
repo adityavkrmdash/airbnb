@@ -1,0 +1,61 @@
+<%- include('../partials/head') %>
+<body style="margin:0; font-family: Arial, sans-serif; background:#f4f6f8;">
+
+  <%- include('../partials/nav') %>
+
+  <main style="max-width: 800px; margin: 50px auto; background:#fff; 
+               border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); 
+               padding:20px;">
+
+    <% if (registeredHomes.length === 0) { %>
+      <p style="font-size: 1.2rem; color: #555;">
+        No homes registered yet. 
+        <a href="/add-home" style="color:#3498db; text-decoration:underline;">Add a Home</a>
+      </p>
+    <% } else { %>
+      <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:20px;">
+        <% registeredHomes.forEach(home => { %>
+          <li style="display:flex; align-items:center; gap:20px; padding:15px; 
+                     border-bottom:1px solid #ddd; transition:background 0.3s;"
+              onmouseover="this.style.background='#f9fafb'" 
+              onmouseout="this.style.background='transparent'">
+
+            <img src="<%= home.photoUrl %>" alt="<%= home.houseName %>" 
+                 style="width: 150px; height: 100px; object-fit: cover; border-radius:8px;" />
+
+            <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
+              <h2 style="margin: 0; color:#2c3e50; font-size:1.3rem;">
+                <%= home.houseName %>
+              </h2>
+              <p style="margin: 0; color:#555;"><strong>Location:</strong> <%= home.location %></p>
+              <p style="margin: 0; color:#555;"><strong>Price per Night:</strong> $<%= home.pricePerNight %></p>
+              <p style="margin: 0; color:#555;"><strong>Rating:</strong> <%= home.rating %> ⭐</p>
+              <a href="<%= home.photoUrl %>" target="_blank" style="color:#3498db; text-decoration:underline;">View Image</a>
+              
+              <!-- Book Now Button -->
+              <a href="/book/<%= home.houseName %>" 
+                 style="display:inline-block; margin-top:8px; padding:8px 15px; 
+                        background-color:#4caf50; color:white; text-decoration:none; 
+                        border-radius:6px; width: fit-content;">
+                Book Now
+              </a>
+
+              <!-- Details Button -->
+              <a href="/homes/<%= home._id %>" 
+                 style="display:inline-block; margin-top:8px; padding:8px 15px; 
+                        background-color:#3498db; color:white; text-decoration:none; 
+                        border-radius:6px; width: fit-content;">
+                Details
+              </a>
+            </div>
+
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+
+  </main>
+
+</body>
+</html>
+
